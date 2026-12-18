@@ -52,6 +52,34 @@ class TestStanCzesci(unittest.TestCase):
         self.assertEqual(0, stan.ilosc_zarezerwowana)
         self.assertEqual(3, stan.stan_dostepny)
 
+    def test_anulowanie_nie_moze_zmniejszyc_rezerwacji_ponizej_zera(self):
+        stan = StanCzesci()
+
+        with self.assertRaises(NiedozwolonaOperacja):
+            stan.anuluj_rezerwacje(1)
+
+        self.assertEqual(0, stan.ilosc_zarezerwowana)
+        self.assertEqual(0, stan.stan_dostepny)
+
+    def test_wydanie_nie_moze_przekroczyc_zarezerwowanej_ilosci(self):
+        stan = StanCzesci()
+        stan.przyjmij_dostawe(5)
+        stan.zarezerwuj(1)
+
+        with self.assertRaises(NiedozwolonaOperacja):
+            stan.wydaj(2)
+
+        self.assertEqual(5, stan.stan_fizyczny)
+        self.assertEqual(1, stan.ilosc_zarezerwowana)
+
+    def test_ujemna_dostawa_nie_obniza_stanu_fizycznego(self):
+        stan = StanCzesci()
+
+        with self.assertRaises(ValueError):
+            stan.przyjmij_dostawe(-1)
+
+        self.assertEqual(0, stan.stan_fizyczny)
+
 
 if __name__ == "__main__":
     unittest.main()
