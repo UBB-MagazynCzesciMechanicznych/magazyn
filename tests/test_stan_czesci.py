@@ -1,6 +1,7 @@
 import unittest
 
 from magazyn import StanCzesci
+from magazyn.bledy import NiedozwolonaOperacja
 
 
 class TestStanCzesci(unittest.TestCase):
@@ -18,6 +19,16 @@ class TestStanCzesci(unittest.TestCase):
         stan.zarezerwuj(2)
 
         self.assertEqual(5, stan.stan_fizyczny)
+        self.assertEqual(3, stan.stan_dostepny)
+
+    def test_nie_mozna_zarezerwowac_wiecej_niz_dostepne(self):
+        stan = StanCzesci()
+        stan.przyjmij_dostawe(3)
+
+        with self.assertRaises(NiedozwolonaOperacja):
+            stan.zarezerwuj(4)
+
+        self.assertEqual(0, stan.ilosc_zarezerwowana)
         self.assertEqual(3, stan.stan_dostepny)
 
 
