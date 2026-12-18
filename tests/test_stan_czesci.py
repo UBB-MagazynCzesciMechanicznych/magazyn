@@ -80,6 +80,16 @@ class TestStanCzesci(unittest.TestCase):
 
         self.assertEqual(0, stan.stan_fizyczny)
 
+    def test_ujemna_rezerwacja_nie_moze_zwiekszyc_dostepnosci(self):
+        stan = StanCzesci()
+        stan.przyjmij_dostawe(3)
+
+        with self.assertRaises(ValueError):
+            stan.zarezerwuj(-1)
+
+        self.assertEqual(0, stan.ilosc_zarezerwowana)
+        self.assertEqual(3, stan.stan_dostepny)
+
 
 if __name__ == "__main__":
     unittest.main()
