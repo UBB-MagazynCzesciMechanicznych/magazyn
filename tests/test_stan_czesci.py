@@ -41,6 +41,17 @@ class TestStanCzesci(unittest.TestCase):
         self.assertEqual(0, stan.ilosc_zarezerwowana)
         self.assertEqual(5, stan.stan_dostepny)
 
+    def test_wydanie_zmniejsza_stan_fizyczny_i_realizuje_rezerwacje(self):
+        stan = StanCzesci()
+        stan.przyjmij_dostawe(5)
+        stan.zarezerwuj(2)
+
+        stan.wydaj(2)
+
+        self.assertEqual(3, stan.stan_fizyczny)
+        self.assertEqual(0, stan.ilosc_zarezerwowana)
+        self.assertEqual(3, stan.stan_dostepny)
+
 
 if __name__ == "__main__":
     unittest.main()
