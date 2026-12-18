@@ -26,7 +26,7 @@ class StanCzesci:
         return self._zarezerwowane
 
     def przyjmij_dostawe(self, ilosc: int) -> None:
-        self._stan_fizyczny += ilosc
+        self._zmien_stan_fizyczny(ilosc)
 
     def zarezerwuj(self, ilosc: int) -> None:
         """Rezerwuje podaną liczbę części."""
@@ -39,8 +39,11 @@ class StanCzesci:
 
     def wydaj(self, ilosc: int) -> None:
         """Wydaje zarezerwowaną liczbę części z magazynu."""
-        self._stan_fizyczny -= ilosc
+        self._zmien_stan_fizyczny(-ilosc)
         self._zmien_ilosc_rezerwacji(-ilosc)
+
+    def _zmien_stan_fizyczny(self, zmiana: int) -> None:
+        self._stan_fizyczny += zmiana
 
     def _zmien_ilosc_rezerwacji(self, zmiana: int) -> None:
         self._zarezerwowane += zmiana
