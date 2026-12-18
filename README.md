@@ -14,3 +14,17 @@ Uruchom z katalogu głównego:
 python -m magazyn.demo
 ```
 
+## Testy
+
+Zainstaluj narzędzia raz:
+
+```
+python -m pip install -r requirements-dev.txt
+```
+
+Uruchom testy z katalogu głównego:
+
+```
+python -m pytest
+```
+
