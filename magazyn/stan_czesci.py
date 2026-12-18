@@ -31,11 +31,14 @@ class StanCzesci:
     def zarezerwuj(self, ilosc: int) -> None:
         """Rezerwuje podaną liczbę części."""
         self._sprawdz_dostepna_ilosc(ilosc)
-        self._zarezerwowane += ilosc
+        self._zmien_ilosc_rezerwacji(ilosc)
 
     def anuluj_rezerwacje(self, ilosc: int) -> None:
         """Zwalnia podaną liczbę zarezerwowanych części."""
-        self._zarezerwowane -= ilosc
+        self._zmien_ilosc_rezerwacji(-ilosc)
+
+    def _zmien_ilosc_rezerwacji(self, zmiana: int) -> None:
+        self._zarezerwowane += zmiana
 
     def _sprawdz_dostepna_ilosc(self, ilosc: int) -> None:
         if ilosc > self.stan_dostepny:
