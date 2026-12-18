@@ -1,3 +1,6 @@
+from magazyn.bledy import NiedozwolonaOperacja
+
+
 """Bieżące ilości części w magazynie."""
 
 
@@ -28,4 +31,6 @@ class StanCzesci:
 
     def zarezerwuj(self, ilosc: int) -> None:
         """Rezerwuje podaną liczbę części."""
+        if ilosc > self.stan_dostepny:
+            raise NiedozwolonaOperacja("Brak wystarczającej liczby dostępnych części.")
         self._zarezerwowane += ilosc
