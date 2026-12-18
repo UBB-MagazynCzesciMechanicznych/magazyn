@@ -15,10 +15,17 @@ class StanCzesci:
 
     @property
     def stan_dostepny(self) -> int:
-        return self._stan_fizyczny - self._zarezerwowane
+        """Zwraca fizyczną liczbę części pomniejszoną o rezerwacje."""
+        return self.stan_fizyczny - self.ilosc_zarezerwowana
+
+    @property
+    def ilosc_zarezerwowana(self) -> int:
+        """Zwraca łączną liczbę zarezerwowanych części."""
+        return self._zarezerwowane
 
     def przyjmij_dostawe(self, ilosc: int) -> None:
         self._stan_fizyczny += ilosc
 
     def zarezerwuj(self, ilosc: int) -> None:
+        """Rezerwuje podaną liczbę części."""
         self._zarezerwowane += ilosc
