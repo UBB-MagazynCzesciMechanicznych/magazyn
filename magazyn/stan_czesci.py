@@ -33,6 +33,10 @@ class StanCzesci:
         self._sprawdz_dostepna_ilosc(ilosc)
         self._zarezerwowane += ilosc
 
+    def anuluj_rezerwacje(self, ilosc: int) -> None:
+        """Zwalnia podaną liczbę zarezerwowanych części."""
+        self._zarezerwowane -= ilosc
+
     def _sprawdz_dostepna_ilosc(self, ilosc: int) -> None:
         if ilosc > self.stan_dostepny:
             raise NiedozwolonaOperacja("Brak wystarczającej liczby dostępnych części.")
