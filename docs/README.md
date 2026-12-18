@@ -25,4 +25,9 @@ Pliki leżą w folderze [diagrams](diagrams/).
 | Architektura | [architektura.drawio](diagrams/architektura.drawio) | [architektura.png](diagrams/architektura.png) |
 | Klasy: wzorzec Stan | [klasy-wzorzec-stan.drawio](diagrams/klasy-wzorzec-stan.drawio) | [klasy-wzorzec-stan.png](diagrams/klasy-wzorzec-stan.png) |
 
+## Jak edytować diagram
 
+1. Otwórz plik .drawio w [diagrams.net](https://app.diagrams.net).
+2. Możesz też użyć rozszerzenia Draw.io w VS Code.
+3. Po zmianie wyeksportuj PNG o tej samej nazwie.
+4. Wyślij oba pliki w jednym pull requeście.
