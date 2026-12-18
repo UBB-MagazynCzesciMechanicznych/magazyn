@@ -4,7 +4,7 @@ from magazyn.bledy import NiedozwolonaOperacja
 
 
 class StanCzesci:
-    """Przechowuje stan fizyczny i obsługuje przyjęcia dostaw."""
+    """Przechowuje stan fizyczny, dostępny i zarezerwowany części."""
 
     def __init__(self) -> None:
         self._stan_fizyczny = 0
@@ -26,6 +26,7 @@ class StanCzesci:
         return self._zarezerwowane
 
     def przyjmij_dostawe(self, ilosc: int) -> None:
+        """Zwiększa stan fizyczny o przyjętą liczbę części."""
         self._sprawdz_dodatnia_ilosc(ilosc)
         self._zmien_stan_fizyczny(ilosc)
 
