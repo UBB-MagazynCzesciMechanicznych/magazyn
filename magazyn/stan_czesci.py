@@ -37,6 +37,11 @@ class StanCzesci:
         """Zwalnia podaną liczbę zarezerwowanych części."""
         self._zmien_ilosc_rezerwacji(-ilosc)
 
+    def wydaj(self, ilosc: int) -> None:
+        """Wydaje zarezerwowaną liczbę części z magazynu."""
+        self._stan_fizyczny -= ilosc
+        self._zmien_ilosc_rezerwacji(-ilosc)
+
     def _zmien_ilosc_rezerwacji(self, zmiana: int) -> None:
         self._zarezerwowane += zmiana
 
