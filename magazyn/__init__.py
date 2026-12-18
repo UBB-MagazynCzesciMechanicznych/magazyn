@@ -1,6 +1,7 @@
 """Logika domenowa systemu MałyMagazyn."""
 
 from magazyn.bledy import NiedozwolonaOperacja
+from magazyn.magazyn import Magazyn
 from magazyn.rezerwacja import (
     Anulowana,
     CzekaNaZgode,
@@ -17,6 +18,7 @@ __all__ = [
     "Anulowana",
     "CzekaNaZgode",
     "DoWydania",
+    "Magazyn",
     "NiedozwolonaOperacja",
     "Rezerwacja",
     "StanAktywny",
