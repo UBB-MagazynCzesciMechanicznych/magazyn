@@ -13,6 +13,7 @@ from magazyn.rezerwacja import (
     WpisHistorii,
     Wydana,
 )
+from magazyn.stan_czesci import StanCzesci
 
 __all__ = [
     "Anulowana",
@@ -22,6 +23,7 @@ __all__ = [
     "NiedozwolonaOperacja",
     "Rezerwacja",
     "StanAktywny",
+    "StanCzesci",
     "StanRezerwacji",
     "StatusRezerwacji",
     "WpisHistorii",
