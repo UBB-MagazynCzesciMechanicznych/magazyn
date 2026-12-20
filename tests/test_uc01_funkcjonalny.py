@@ -9,6 +9,7 @@ STALA_DATA = datetime(2026, 12, 18, 14, 0)
 
 
 def staly_zegar() -> datetime:
+    """Zwraca zawsze tę samą datę, żeby historia była przewidywalna."""
     return STALA_DATA
 
 

@@ -1,4 +1,4 @@
-"""Uruchom: python -m magazyn.demo"""
+"""Demo wzorca Stan. Uruchom: python -m magazyn.demo"""
 
 import sys
 
@@ -6,10 +6,17 @@ from magazyn import NiedozwolonaOperacja, Rezerwacja
 
 
 def pokaz(rezerwacja: Rezerwacja) -> None:
+    """Wypisuje bieżący stan rezerwacji."""
     print(f"  Stan: {rezerwacja.stan}, na liście do wydania: {rezerwacja.na_liscie_do_wydania}")
 
 
 def sprobuj(opis: str, operacja) -> None:
+    """Wykonuje operację i wypisuje, czy się udała.
+
+    Args:
+        opis: Opis operacji do wypisania.
+        operacja: Funkcja bez argumentów do wywołania.
+    """
     try:
         operacja()
         print(f"  OK: {opis}")
@@ -18,6 +25,7 @@ def sprobuj(opis: str, operacja) -> None:
 
 
 def wypisz_historie(rezerwacja: Rezerwacja) -> None:
+    """Wypisuje wszystkie zmiany stanu rezerwacji."""
     print("  Historia:")
     for wpis in rezerwacja.historia:
         z_stanu = wpis.z_stanu.value if wpis.z_stanu else "start"
@@ -26,6 +34,7 @@ def wypisz_historie(rezerwacja: Rezerwacja) -> None:
 
 
 def scenariusz_zwykla_czesc() -> None:
+    """Scenariusz 1: zwykła część wydana bez zgody kierownika."""
     print("1. Zwykła część: klocki hamulcowe do ambulansu")
     r = Rezerwacja("KH-2041", 4, "Pogotowie Ratunkowe", kontrolowana=False, sprzedawca="Ola")
     pokaz(r)
@@ -36,6 +45,7 @@ def scenariusz_zwykla_czesc() -> None:
 
 
 def scenariusz_czesc_kontrolowana() -> None:
+    """Scenariusz 2: część kontrolowana wydana po zgodzie kierownika."""
     print("2. Część kontrolowana: filtr do wozu opancerzonego")
     r = Rezerwacja("WO-77-F", 1, "Jednostka 1234", kontrolowana=True, sprzedawca="Ola")
     pokaz(r)
@@ -49,6 +59,7 @@ def scenariusz_czesc_kontrolowana() -> None:
 
 
 def scenariusz_odmowa() -> None:
+    """Scenariusz 3: kierownik odrzuca wydanie części kontrolowanej."""
     print("3. Odmowa: łopata wirnika śmigłowca bez dokumentów")
     r = Rezerwacja("SM-310-L", 1, "Firma XYZ", kontrolowana=True, sprzedawca="Ola")
     sprobuj("kierownik odrzuca wydanie", lambda: r.odrzuc("Kasia", "Brak dokumentu uprawniającego."))
@@ -58,6 +69,7 @@ def scenariusz_odmowa() -> None:
 
 
 def scenariusz_pusta_polka() -> None:
+    """Scenariusz 4: rezerwacja anulowana, bo części nie ma na półce."""
     print("4. Wyjątek: pusta półka przy pobieraniu")
     r = Rezerwacja("PR-500-P", 1, "Jan Kowalski", kontrolowana=False, sprzedawca="Ola")
     print("  Kierownik Kasia koryguje stan, system anuluje rezerwację.")
@@ -68,6 +80,7 @@ def scenariusz_pusta_polka() -> None:
 
 
 def main() -> None:
+    """Uruchamia wszystkie scenariusze demo po kolei."""
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
     scenariusz_zwykla_czesc()

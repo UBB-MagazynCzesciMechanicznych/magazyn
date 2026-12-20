@@ -10,10 +10,12 @@ STALA_DATA = datetime(2026, 12, 18, 10, 30)
 
 
 def stały_zegar() -> datetime:
+    """Zwraca zawsze tę samą datę, żeby historia była przewidywalna."""
     return STALA_DATA
 
 
 def nowa_rezerwacja(kontrolowana: bool = False) -> Rezerwacja:
+    """Tworzy przykładową rezerwację części KH-2041 dla testów."""
     return Rezerwacja("KH-2041", 2, "Jan Kowalski", kontrolowana, "Ola", zegar=stały_zegar)
 
 
@@ -21,6 +23,7 @@ def nowa_rezerwacja(kontrolowana: bool = False) -> Rezerwacja:
 
 
 def test_zwykla_czesc_zaczyna_w_stanie_do_wydania():
+    """Zwykła część od razu trafia na listę do wydania."""
     # Arrange, Act
     r = nowa_rezerwacja(kontrolowana=False)
 
@@ -31,6 +34,7 @@ def test_zwykla_czesc_zaczyna_w_stanie_do_wydania():
 
 
 def test_czesc_kontrolowana_zaczyna_w_stanie_czeka_na_zgode():
+    """Część kontrolowana zaczyna od czekania na zgodę kierownika."""
     # Arrange, Act
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -44,6 +48,7 @@ def test_czesc_kontrolowana_zaczyna_w_stanie_czeka_na_zgode():
 
 
 def test_zatwierdzenie_zapisuje_dokument_i_przenosi_do_wydania():
+    """Zgoda kierownika zapisuje numer dokumentu i zmienia stan na "Do wydania"."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -56,6 +61,7 @@ def test_zatwierdzenie_zapisuje_dokument_i_przenosi_do_wydania():
 
 
 def test_odrzucenie_anuluje_rezerwacje_i_zwalnia_stan():
+    """Odmowa kierownika anuluje rezerwację i przestaje blokować stan."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -68,6 +74,7 @@ def test_odrzucenie_anuluje_rezerwacje_i_zwalnia_stan():
 
 
 def test_wydanie_zwyklej_czesci_konczy_rezerwacje():
+    """Wydanie zwykłej części kończy rezerwację w stanie "Wydana"."""
     # Arrange
     r = nowa_rezerwacja()
 
@@ -80,6 +87,7 @@ def test_wydanie_zwyklej_czesci_konczy_rezerwacje():
 
 
 def test_anulowanie_po_pustej_polce_zwalnia_stan():
+    """Anulowanie po pustej półce zwalnia zablokowany stan."""
     # Arrange
     r = nowa_rezerwacja()
 
@@ -95,6 +103,7 @@ def test_anulowanie_po_pustej_polce_zwalnia_stan():
 
 
 def test_wydanie_czesci_kontrolowanej_bez_zgody_jest_zabronione():
+    """Części kontrolowanej nie można wydać bez zgody kierownika."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -104,6 +113,7 @@ def test_wydanie_czesci_kontrolowanej_bez_zgody_jest_zabronione():
 
 
 def test_ponowne_wydanie_jest_zabronione():
+    """Tej samej rezerwacji nie można wydać drugi raz."""
     # Arrange
     r = nowa_rezerwacja()
     r.wydaj("Bartek")
@@ -114,6 +124,7 @@ def test_ponowne_wydanie_jest_zabronione():
 
 
 def test_anulowanej_rezerwacji_nie_mozna_wydac():
+    """Anulowanej rezerwacji nie można wydać."""
     # Arrange
     r = nowa_rezerwacja()
     r.anuluj("Ola", "Klient zrezygnował.")
@@ -124,6 +135,7 @@ def test_anulowanej_rezerwacji_nie_mozna_wydac():
 
 
 def test_zatwierdzenie_zwyklej_czesci_jest_zabronione():
+    """Zwykłej części nie można zatwierdzać, bo nie czeka na zgodę."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=False)
 
@@ -133,6 +145,7 @@ def test_zatwierdzenie_zwyklej_czesci_jest_zabronione():
 
 
 def test_odmowa_operacji_nie_zmienia_stanu_ani_historii():
+    """Zabroniona operacja nie zmienia stanu ani historii."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
     historia_przed = r.historia
@@ -151,12 +164,14 @@ def test_odmowa_operacji_nie_zmienia_stanu_ani_historii():
 
 @pytest.mark.parametrize("ilosc", [0, -1, True, 1.5, "2"])
 def test_niepoprawna_ilosc_rzuca_blad(ilosc):
+    """Ilość musi być dodatnią liczbą całkowitą (bez bool, float, tekstu)."""
     # Arrange, Act, Assert
     with pytest.raises(ValueError):
         Rezerwacja("KH-2041", ilosc, "Jan Kowalski", False, "Ola")
 
 
 def test_ilosc_jeden_jest_poprawna():
+    """Najmniejsza poprawna ilość to 1."""
     # Arrange, Act
     r = Rezerwacja("KH-2041", 1, "Jan Kowalski", False, "Ola")
 
@@ -166,6 +181,7 @@ def test_ilosc_jeden_jest_poprawna():
 
 @pytest.mark.parametrize("numer", ["", "   ", None])
 def test_pusty_numer_czesci_rzuca_blad(numer):
+    """Pusty lub brakujący numer części jest odrzucany."""
     # Arrange, Act, Assert
     with pytest.raises(ValueError):
         Rezerwacja(numer, 1, "Jan Kowalski", False, "Ola")
@@ -173,6 +189,7 @@ def test_pusty_numer_czesci_rzuca_blad(numer):
 
 @pytest.mark.parametrize("autor", ["", "   "])
 def test_pusty_autor_operacji_rzuca_blad(autor):
+    """Operacja bez podanego wykonawcy jest odrzucana."""
     # Arrange
     r = nowa_rezerwacja()
 
@@ -182,6 +199,7 @@ def test_pusty_autor_operacji_rzuca_blad(autor):
 
 
 def test_pusty_numer_dokumentu_rzuca_blad_przed_zmiana_stanu():
+    """Pusty numer dokumentu jest odrzucany, a stan się nie zmienia."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -197,6 +215,7 @@ def test_pusty_numer_dokumentu_rzuca_blad_przed_zmiana_stanu():
 
 
 def test_historia_zapisuje_kazda_zmiane_z_autorem_i_data():
+    """Historia zapisuje każdą zmianę z autorem i datą."""
     # Arrange
     r = nowa_rezerwacja(kontrolowana=True)
 
@@ -212,6 +231,7 @@ def test_historia_zapisuje_kazda_zmiane_z_autorem_i_data():
 
 
 def test_historii_nie_da_sie_zmienic_z_zewnatrz():
+    """Historii nie da się zmienić z zewnątrz klasy."""
     # Arrange
     r = nowa_rezerwacja()
 

@@ -7,6 +7,7 @@ class StanCzesci:
     """Przechowuje stan fizyczny, dostępny i zarezerwowany części."""
 
     def __init__(self) -> None:
+        """Tworzy pusty stan: zero sztuk, zero rezerwacji."""
         self._stan_fizyczny = 0
         self._zarezerwowane = 0
 
